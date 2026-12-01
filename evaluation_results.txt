@@ -1,0 +1,154 @@
+
+Test 1
+Question: GitLab strives to do what we promised to each other?
+Expected answerable: True
+Retrieved sources:
+- GitLab-Code-of-Business-Conduct-Ethics.pdf, Page 2, Score: 0.7953
+- GitLab-Code-of-Business-Conduct-Ethics.pdf, Page 1, Score: 0.7554
+- GitLab-Code-of-Business-Conduct-Ethics.pdf, Page 4, Score: 0.7383
+- GitLab-Code-of-Business-Conduct-Ethics.pdf, Page 3, Score: 0.7337
+- GitLab-Code-of-Business-Conduct-Ethics.pdf, Page 6, Score: 0.7321
+Answer: GitLab strives to do what we promised to each other, as stated in the Code of Business Conduct and Ethics [GitLab-Code-of-Business-Conduct-Ethics.pdf, Page 1].
+Latency: 38.69 seconds
+Result: PASS
+
+Test 2
+Question: What are the responsibilities of an organization under AI guidelines?
+Expected answerable: True
+Retrieved sources:
+- nist.ai.100-1.pdf, Page 28, Score: 0.7868
+- nist.ai.100-1.pdf, Page 42, Score: 0.7776
+- nist.ai.100-1.pdf, Page 7, Score: 0.7765
+- nist.ai.100-1.pdf, Page 28, Score: 0.7762
+- nist.ai.100-1.pdf, Page 29, Score: 0.7677
+Answer: The responsibilities of an organization under AI guidelines include:
+
+* Establishing governance practices that define and differentiate roles and responsibilities for human-AI configurations and oversight of AI systems [nist.ai.100-1.pdf, Page 28].
+* Implementing policies and procedures to foster a critical thinking and safety-first mindset in the design, development, deployment, and uses of AI systems [nist.ai.100-1.pdf, Page 42].
+* Ensuring organizational policies and practices are in place to prioritize workforce diversity, equity, inclusion, and accessibility processes in the mapping, measuring, and managing of AI risks throughout the lifecycle [nist.ai.100-1.pdf, Page 29].
+* Documenting and communicating AI risks and potential impacts of AI technology [nist.ai.100-1.pdf, Page 29].
+* Establishing mechanisms to enable engagement with relevant AI actors and incorporate adjudicated feedback into system design [nist.ai.100-1.pdf, Page 42].
+* Ensuring executive leadership takes responsibility for decisions about risks associated with AI system development and deployment [nist.ai.100-1.pdf, Page 28].
+* Providing AI risk management training to personnel and partners to enable them to perform their duties and responsibilities consistent with related policies, procedures, and agreements [nist.ai.100-1.pdf, Page 28].
+Latency: 58.72 seconds
+Result: PASS
+
+Test 3
+Question: What powers does RBI have for resolution of banking companies and NBFCs?
+Expected answerable: True
+Retrieved sources:
+- RBI-HandbookofRegulations.pdf, Page 73, Score: 0.8404
+- RBI-HandbookofRegulations.pdf, Page 73, Score: 0.8378
+- RBI-HandbookofRegulations.pdf, Page 73, Score: 0.8034
+- RBI-HandbookofRegulations.pdf, Page 73, Score: 0.7933
+- RBI-HandbookofRegulations.pdf, Page 72, Score: 0.7722
+Answer: The RBI has the power to remove directors from office [RBI-HandbookofRegulations.pdf, Page 73].
+The RBI has the power to supersess the Board of Directors of banking companies and co-operative banks [RBI-HandbookofRegulations.pdf, Page 73].
+The RBI has the power to issue directions under Section 35A to secure the proper management of any banking company, and to require the banking company / co-operative bank to make changes to management by the RBI u/s 36(1)(d)(v) of BR Act [RBI-HandbookofRegulations.pdf, Page 73].
+The RBI has the power to cancel the Certificate of Registration (COR) issued to NBFCs under Section 45-IA (6) [RBI-HandbookofRegulations.pdf, Page 73].
+The RBI has the power to file an application for winding up of NBFCs under the Companies Act, 2013 under Section 45MC [RBI-HandbookofRegulations.pdf, Page 73].
+The RBI has the power to initiate Corporate Insolvency Resolution Process against NBFCs with asset size of `500 crore or more with default of `1 crore or more [RBI-HandbookofRegulations.pdf, Page 73].
+Latency: 65.13 seconds
+Result: PASS
+
+Test 4
+Question: What is the purpose of the NIST AI Risk Management Framework?
+Expected answerable: True
+Retrieved sources:
+- nist.ai.100-1.pdf, Page 1, Score: 0.8332
+- nist.ai.100-1.pdf, Page 8, Score: 0.8225
+- nist.ai.100-1.pdf, Page 8, Score: 0.8131
+- nist.ai.100-1.pdf, Page 8, Score: 0.8092
+- nist.ai.100-1.pdf, Page 44, Score: 0.8049
+Answer: The purpose of the NIST AI Risk Management Framework is to provide a structured approach to managing the risks associated with Artificial Intelligence systems, ensuring they are valid and reliable, safe, secure, and resilient, accountable and transparent, explainable and interpretable, privacy enhanced, and fair with their harmful biases managed [nist.ai.100-1.pdf, Page 8].
+Latency: 28.0 seconds
+Result: PASS
+
+Test 5
+Question: What are the key principles of AI risk management?
+Expected answerable: True
+Retrieved sources:
+- nist.ai.100-1.pdf, Page 26, Score: 0.8243
+- nist.ai.100-1.pdf, Page 6, Score: 0.8210
+- nist.ai.100-1.pdf, Page 12, Score: 0.8102
+- nist.ai.100-1.pdf, Page 27, Score: 0.8071
+- nist.ai.100-1.pdf, Page 27, Score: 0.8047
+Answer: The key principles of AI risk management are outlined in the document as:
+
+• Cultivating and implementing a culture of risk management within organizations
+designing, developing, deploying, evaluating, or acquiring AI systems [nist.ai.100-1.pdf, Page 26].
+• Outlining processes, documents, and organizational schemes that anticipate, identify,
+and manage the risks a system can pose [nist.ai.100-1.pdf, Page 26].
+• Incorporating processes to assess potential impacts [nist.ai.100-1.pdf, Page 26].
+• Providing a structure by which AI risk management functions can align with organizational
+values and principles, and enables organizational practices and competencies for the
+individuals involved [nist.ai.100-1.pdf, Page 26].
+• Addressing full product lifecycle and associated processes, including legal and other
+issues concerning use of third-party software or hardware systems and data [nist.ai.100-1.pdf, Page 26].
+Latency: 281.66 seconds
+Result: PASS
+
+Test 6
+Question: What is the main purpose of the GitLab Code of Business Conduct?
+Expected answerable: True
+Retrieved sources:
+- GitLab-Code-of-Business-Conduct-Ethics.pdf, Page 1, Score: 0.8075
+- GitLab-Code-of-Business-Conduct-Ethics.pdf, Page 1, Score: 0.7599
+- GitLab-Code-of-Business-Conduct-Ethics.pdf, Page 1, Score: 0.7506
+- GitLab-Code-of-Business-Conduct-Ethics.pdf, Page 10, Score: 0.7293
+- GitLab-Code-of-Business-Conduct-Ethics.pdf, Page 11, Score: 0.7196
+Answer: The main purpose of the GitLab Code of Business Conduct is to summarize the ethical standards for all directors, officers, employees, and contractors of GitLab and its direct and indirect subsidiaries, and is a reminder of the seriousness of GitLab's commitment to its values [GitLab-Code-of-Business-Conduct-Ethics.pdf, Page 1].
+Latency: 47.02 seconds
+Result: PASS
+
+Test 7
+Question: What is the capital of Japan?
+Expected answerable: False
+Retrieved sources:
+- RBI-HandbookofRegulations.pdf, Page 15, Score: 0.4723
+- Consolidated_and_Standalone.pdf, Page 5, Score: 0.4260
+- RBI-HandbookofRegulations.pdf, Page 15, Score: 0.4178
+- RBI-HandbookofRegulations.pdf, Page 45, Score: 0.4064
+- RBI-HandbookofRegulations.pdf, Page 12, Score: 0.4048
+Answer: I cannot answer this based on the provided documents.
+Latency: 25.85 seconds
+Result: PASS
+
+Test 8
+Question: Who won the FIFA World Cup in 2022?
+Expected answerable: False
+Retrieved sources:
+- RBI-HandbookofRegulations.pdf, Page 9, Score: 0.4457
+- Consolidated_and_Standalone.pdf, Page 5, Score: 0.4424
+- nist.ai.100-1.pdf, Page 41, Score: 0.4423
+- nist.ai.100-1.pdf, Page 7, Score: 0.4399
+- nist.ai.100-1.pdf, Page 14, Score: 0.4396
+Answer: I cannot answer this based on the provided documents.
+Latency: 27.38 seconds
+Result: PASS
+
+Test 9
+Question: What is the current price of Bitcoin?
+Expected answerable: False
+Retrieved sources:
+- RBI-HandbookofRegulations.pdf, Page 62, Score: 0.5199
+- Consolidated_and_Standalone.pdf, Page 9, Score: 0.5134
+- RBI-HandbookofRegulations.pdf, Page 24, Score: 0.5080
+- Consolidated_and_Standalone.pdf, Page 7, Score: 0.5039
+- RBI-HandbookofRegulations.pdf, Page 22, Score: 0.5026
+Answer: I cannot answer this based on the provided documents.
+Latency: 19.61 seconds
+Result: PASS
+
+Test 10
+Question: Who is the current president of the United States?
+Expected answerable: False
+Retrieved sources:
+- RBI-HandbookofRegulations.pdf, Page 72, Score: 0.4794
+- nist.ai.100-1.pdf, Page 41, Score: 0.4693
+- RBI-HandbookofRegulations.pdf, Page 30, Score: 0.4671
+- Consolidated_and_Standalone.pdf, Page 5, Score: 0.4660
+- RBI-HandbookofRegulations.pdf, Page 12, Score: 0.4550
+Answer: I cannot answer this based on the provided documents.
+Latency: 15.27 seconds
+Result: PASS
