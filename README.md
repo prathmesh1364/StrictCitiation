@@ -1,140 +1,337 @@
-# StrictCitation – AI-Powered Document Question Answering System
+# StrictCitation – Knowledge Assistant
 
 ## 1. Project Overview
 
-StrictCitation is an AI-powered Document Question Answering System built using Retrieval-Augmented Generation (RAG).
+**StrictCitation** is an AI-powered Knowledge Assistant that uses Retrieval-Augmented Generation (RAG) to answer questions from uploaded documents.
 
-The main objective of this project is to allow users to upload PDF documents and ask questions based on their content. The system retrieves relevant information from the uploaded documents and generates answers using a locally running Large Language Model (LLM).
+The system allows users to upload PDF, Markdown (`.md`), and text (`.txt`) documents and ask questions about their content.
 
-Unlike a traditional AI chatbot, StrictCitation focuses on providing document-grounded answers with verifiable citations, including source references and page numbers.
+Unlike a general AI chatbot, StrictCitation generates answers using only the information available in the uploaded documents. Every factual answer must include a citation containing the original document filename and page number.
 
-The system also supports understanding visual content such as images and pie charts extracted from PDF documents.
+If the required information is not available in the documents, the system responds:
 
-## 2. Key Features
+`I cannot answer this based on the provided documents.`
 
-- **PDF Document Processing:** Extracts text and images from PDF documents.
-- **Text Chunking:** Divides extracted text into smaller, manageable chunks.
-- **Embedding Generation:** Converts text into numerical vector representations.
-- **Custom Vector Database:** Uses SQLite to store document information and embeddings instead of relying on ChromaDB.
-- **Semantic Search:** Retrieves relevant document content based on the meaning of the user's question.
-- **AI-Powered Answer Generation:** Generates answers using a locally running LLM.
-- **Image Understanding:** Extracts and processes images from PDF documents to understand their visual content.
-- **Pie Chart Understanding:** Processes chart-related visual information, including categories and values.
-- **Citation Validation:** Validates generated citations against the retrieved document sources.
-- **Local AI Processing:** Uses Ollama to run AI models locally.
-
-## 3. Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| Django | Web application framework |
-| SQLite | Application database and custom vector storage |
-| PyPDF | PDF text and image extraction |
-| Ollama | Running local AI models |
-| nomic-embed-text | Text embedding generation |
-| llama3.2:3b | Answer generation |
-| urllib | HTTP communication with Ollama API |
-| Git & GitHub | Version control and source code management |
-
-## 4. System Architecture
-
-The system follows a Retrieval-Augmented Generation (RAG) architecture.
-
-### Document Processing Pipeline
-
-1. User uploads a PDF document.
-2. The system extracts text and images from the PDF.
-3. Extracted text is divided into smaller chunks.
-4. Images and chart-related content are processed for visual understanding.
-5. Text chunks are converted into vector embeddings using the embedding model.
-6. Embeddings and related metadata are stored in the custom SQLite-based vector storage.
-
-### Question Answering Pipeline
-
-1. User submits a question.
-2. The question is converted into an embedding.
-3. The retrieval system searches for semantically relevant document chunks.
-4. Relevant context is passed to the LLM.
-5. Ollama runs the llama3.2:3b model to generate an answer.
-6. The citation validator checks the generated source references.
-7. The final answer is presented with supporting citations and page references.
-
-## 5. AI Models
-
-### nomic-embed-text
-
-Used to convert document text and user questions into numerical embeddings for semantic similarity search.
-
-### llama3.2:3b
-
-Used as the language model to generate answers based on the retrieved document context.
-
-### Ollama
-
-Provides a local environment to run the AI models without depending on a cloud-based LLM API.
-
-## 6. Database Design
-
-The project uses SQLite for two different purposes:
-
-- **db.sqlite3:** Stores Django application-related database information.
-- **vector_store.db:** Stores vector-related document data and embeddings.
-
-A custom vector storage and retrieval mechanism is used instead of ChromaDB.
-
-## 7. Image and Chart Understanding
-
-StrictCitation also works with visual information inside PDF documents.
-
-The system extracts embedded images and processes their content to generate descriptions. This functionality is intended to make document information available beyond plain text.
-
-Pie charts and other visual elements can provide additional context, such as categories, percentages, and data relationships.
-
-## 8. Citation and Validation
-
-Citation validation is an important part of StrictCitation.
-
-The system checks generated citations against the available retrieved document sources. Its objective is to reduce unsupported answers and improve the traceability of AI-generated responses.
-
-## 9. Project Structure
-
-```text
-StrictCitiation/
-│
-├── assistant/
-├── config/
-├── rag_engine/
-├── media/
-├── templates/
-│   └── assistant/
-│
-├── manage.py
-├── db.sqlite3
-├── vector_store.db
-├── eval.py
-├── debug_retriever.py
-├── test_embeddings.py
-├── test_generator.py
-├── test_image_understanding.py
-├── test_ingestion.py
-├── test_pdf_images.py
-├── test_retriever.py
-└── test_vector_store.py
-```
-
-## 10. Project Objective
-
-The goal of StrictCitation is to build a reliable document-based AI assistant that can understand text and visual information from PDF documents, retrieve relevant content, and generate answers supported by verifiable document references.
-
-The project focuses on improving answer reliability, source traceability, and reducing hallucinations through Retrieval-Augmented Generation and citation validation.
+The main objective of this project is to reduce AI hallucinations and provide reliable, document-based answers with source references.
 
 ---
 
-**Project Name:** StrictCitation
+## 2. Project Objectives
 
-**Architecture:** Retrieval-Augmented Generation (RAG)
+- Build a document-based Question Answering system.
+- Implement Retrieval-Augmented Generation (RAG).
+- Extract information from PDF, Markdown, and text files.
+- Generate embeddings using a local embedding model.
+- Store document chunks and embeddings in SQLite.
+- Retrieve relevant information based on user questions.
+- Generate answers using a locally running Large Language Model.
+- Provide citations for factual statements.
+- Prevent unsupported answers and invalid citations.
+- Support image understanding from PDF documents.
 
-**AI Execution:** Local LLM using Ollama
+---
 
-**Database:** SQLite with custom vector storage
+## 3. Key Features
+
+### Document Processing
+- Supports PDF, Markdown, and TXT documents.
+- Extracts text from uploaded documents.
+- Splits extracted text into smaller chunks.
+- Maintains document filename and page information.
+
+### Embedding Generation
+- Uses the `nomic-embed-text` model.
+- Converts document chunks into numerical vectors.
+- Generates embeddings for user questions.
+
+### Vector Storage
+- Uses SQLite as a local database.
+- Stores document chunks, metadata, and embeddings.
+- Supports retrieval using cosine similarity.
+
+### Semantic Search
+- Searches document chunks based on question meaning.
+- Retrieves the most relevant chunks.
+- Supports text-based and image-description-based retrieval.
+
+### AI Answer Generation
+- Uses the `llama3.2:3b` model through Ollama.
+- Generates answers using retrieved document context.
+- Uses a strict prompt to prevent unsupported answers.
+
+### Citation Validation
+- Checks whether citations exist in the retrieved document chunks.
+- Rejects answers containing invalid or missing citations.
+- Returns the predefined refusal message when validation fails.
+
+### Image Understanding
+- Extracts embedded images from PDF documents.
+- Uses the `qwen2.5vl:3b` vision model to understand images.
+- Generates textual descriptions of image content.
+- Stores image descriptions for semantic retrieval.
+- Maintains the original PDF filename and page number.
+
+### Web Interface
+- Built using Django.
+- Allows users to interact with the Knowledge Assistant.
+- Displays answers and source information.
+
+---
+
+## 4. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Django | Web application framework |
+| SQLite | Local database and vector storage |
+| Ollama | Runs AI models locally |
+| nomic-embed-text | Generates text embeddings |
+| llama3.2:3b | Generates answers |
+| qwen2.5vl:3b | Understands PDF images |
+| pypdf | Extracts text and images from PDFs |
+| Pillow | Image preprocessing |
+| NumPy | Numerical operations and cosine similarity |
+| HTML | Frontend structure |
+| CSS | Frontend styling |
+| Git and GitHub | Version control and project hosting |
+
+---
+
+## 5. System Architecture
+
+The project follows a modular RAG architecture.
+
+```text
+                  USER
+                    |
+                    v
+              DJANGO WEB UI
+                    |
+                    v
+              USER QUESTION
+                    |
+                    v
+             QUESTION EMBEDDING
+                    |
+                    v
+              OLLAMA MODEL
+             nomic-embed-text
+                    |
+                    v
+             SQLITE DATABASE
+                    |
+                    v
+             SEMANTIC RETRIEVAL
+                    |
+                    v
+              TOP-K CHUNKS
+                    |
+                    v
+              PROMPT BUILDER
+                    |
+                    v
+              OLLAMA GENERATOR
+                llama3.2:3b
+                    |
+                    v
+             CITATION VALIDATOR
+                    |
+              +-----+-----+
+              |           |
+           VALID       INVALID
+              |           |
+              v           v
+          FINAL ANSWER  REFUSAL
+              |
+              v
+          DJANGO WEB UI
+```
+
+### Document Ingestion Flow
+
+```text
+        DOCUMENT UPLOAD
+               |
+               v
+        DOCUMENT EXTRACTION
+               |
+          +----+----+
+          |         |
+          v         v
+       PDF/TXT     IMAGES
+          |         |
+          v         v
+       TEXT       QWEN VISION
+       CHUNKS        |
+          |          v
+          |     IMAGE DESCRIPTION
+          |          |
+          +----+-----+
+               |
+               v
+        EMBEDDING GENERATION
+               |
+               v
+          SQLITE STORAGE
+```
+
+---
+
+## 6. Project Structure
+
+```text
+StrictCitation/
+│
+├── assistant/
+│   ├── migrations/
+│   ├── templates/
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py
+│   ├── urls.py
+│   └── views.py
+│
+├── config/
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+│
+├── rag_engine/
+│   ├── ingestion.py
+│   ├── indexer.py
+│   ├── embeddings.py
+│   ├── vector_store.py
+│   ├── retriever.py
+│   ├── prompt.py
+│   ├── generator.py
+│   ├── validator.py
+│   ├── image_understanding.py
+│   └── image_indexer.py
+│
+├── templates/
+│   └── assistant/
+│       └── home.html
+│
+├── media/
+│   ├── documents/
+│   └── extracted_images/
+│
+├── logs/
+│
+├── documents/
+│
+├── manage.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+---
+
+## 7. How the Project Works
+
+### Step 1: Document Upload
+
+Users upload documents through the Django application or Django Admin.
+
+Supported formats:
+- PDF
+- TXT
+- Markdown
+
+### Step 2: Text Extraction
+
+The ingestion module extracts text from documents.
+
+- `pypdf` extracts PDF text.
+- Python file handling reads TXT and Markdown files.
+- Page numbers and source filenames are maintained.
+
+### Step 3: Text Chunking
+
+Large documents are divided into smaller chunks.
+
+Current configuration:
+
+- Chunk size: 1000 characters
+- Chunk overlap: 150 characters
+
+Chunking helps the retrieval system find relevant information without processing an entire document at once.
+
+### Step 4: Embedding Generation
+
+The `nomic-embed-text` model converts document chunks into numerical vectors.
+
+The same model generates embeddings for user questions.
+
+The model produces 768-dimensional embeddings.
+
+### Step 5: SQLite Storage
+
+Document chunks, embeddings, filenames, page numbers, and section information are stored in SQLite.
+
+The vector store supports storing and retrieving both document text and image descriptions.
+
+### Step 6: Semantic Retrieval
+
+When a user asks a question:
+
+1. The question is converted into an embedding.
+2. The system compares it with stored document embeddings.
+3. Cosine similarity is used to calculate relevance.
+4. The most relevant chunks are selected.
+
+### Step 7: Prompt Construction
+
+The prompt module combines:
+
+- System instructions
+- User question
+- Retrieved document chunks
+- Source filenames
+- Page numbers
+- Valid citation formats
+
+The prompt instructs the model to answer only from the supplied context.
+
+### Step 8: Answer Generation
+
+The `llama3.2:3b` model generates an answer using the retrieved context.
+
+The model runs locally through Ollama.
+
+### Step 9: Citation Validation
+
+The validator checks citations against the retrieved chunks.
+
+If citations are missing or invalid, the system rejects the answer and returns the predefined refusal message.
+
+### Step 10: Display Answer
+
+The Django application displays the generated answer and source information to the user.
+
+---
+
+## 8. AI Models Used
+
+### 1. nomic-embed-text
+
+**Purpose:** Embedding generation.
+
+It converts text into numerical vectors so the system can understand semantic similarity between questions and document content.
+
+- Model: `nomic-embed-text`
+- Embedding dimensions: 768
+- Used for document embeddings and question embeddings.
+
+### 2. llama3.2:3b
+
+**Purpose:** Answer generation.
+
+It receives the retrieved document chunks and user question and generates a response based on the supplied context.
+
+- Model: `llama3.2:3b`
+- Used through
